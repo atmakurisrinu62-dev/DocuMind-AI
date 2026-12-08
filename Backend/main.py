@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+# from fastapi.staticfiles import StaticFiles
 
 from app.models.database import Base, engine
 
@@ -10,6 +10,7 @@ from app.routes.auth import router as auth_router
 from app.routes.documents import router as documents_router
 
 from app.routes.auth import get_current_user
+# from fastapi.responses import FileResponse
 
 # Import models
 from app.models.document import Document
@@ -46,17 +47,6 @@ app.add_middleware(
     allow_methods=["*"],
 
     allow_headers=["*"],
-)
-
-
-# -----------------------------
-# Static uploads
-# -----------------------------
-
-app.mount(
-    "/uploads",
-    StaticFiles(directory="uploads"),
-    name="uploads"
 )
 
 
@@ -98,3 +88,4 @@ def profile(
         "username": user.username,
         "email": user.email
     }
+

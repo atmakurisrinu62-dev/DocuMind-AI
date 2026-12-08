@@ -1,24 +1,32 @@
+
 import fitz
 import re
 
-def extract_pages(file_path):
 
-    doc = fitz.open(file_path)
+def extract_pages(file_path):
 
     pages = []
 
-    for page_num in range(len(doc)):
+    with fitz.open(file_path) as doc:
 
-        page = doc.load_page(page_num)
+        if doc.is_encrypted:
+            raise ValueError("Encrypted PDFs are not supported")
 
-        text = page.get_text("text")
+        for page_num, page in enumerate(doc):
 
-        text = re.sub(r"\n+", "\n", text)
-        text = re.sub(r"[ ]{2,}", " ", text)
+            text = page.get_text("text")
 
-        pages.append({
-            "page": page_num + 1,
-            "text": text
-        })
+            # Remove excessive newlines
+            text = re.sub(r"\n{2,}", "\n", text)
+
+            # Remove excessive spaces
+            text = re.sub(r"[ ]{2,}", " ", text)
+
+            text = text.strip()
+
+            pages.append({
+                "page": page_num + 1,
+                "text": text
+            })
 
     return pages

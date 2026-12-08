@@ -1,7 +1,16 @@
-from datetime import datetime, timedelta
-from jose import jwt
+from datetime import datetime, timedelta, timezone
+import os
 
-SECRET_KEY = "your_secret_key_here"
+from jose import jwt, JWTError
+from dotenv import load_dotenv
+
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is missing in environment variables")
+
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
@@ -9,7 +18,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 60
 def create_access_token(data: dict):
     to_encode = data.copy()
 
-    expire = datetime.utcnow() + timedelta(
+    expire = datetime.now(timezone.utc) + timedelta(
         minutes=ACCESS_TOKEN_EXPIRE_MINUTES
     )
 
@@ -23,7 +32,6 @@ def create_access_token(data: dict):
 
     return encoded_jwt
 
-from jose import JWTError, jwt
 
 def verify_access_token(token: str):
     try:

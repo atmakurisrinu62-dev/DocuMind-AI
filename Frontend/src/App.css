@@ -1,0 +1,134 @@
+/* ================================
+   DOCUTRUST AI - APP LAYOUT
+================================ */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.app-shell {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0b0d14;
+  color: #f1f2f9;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+/* Shared surfaces */
+
+.panel {
+  background: #11131d;
+  border: 1px solid #292d3d;
+  border-radius: 16px;
+}
+
+.panel-hover {
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.panel-hover:hover {
+  border-color: rgba(129, 140, 248, 0.45);
+  background: #151827;
+}
+
+/* Buttons */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 5px 22px rgba(99, 102, 241, 0.25);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #34384b;
+  border-radius: 10px;
+  background: #191c29;
+  color: #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #6366f1;
+  background: #222638;
+}
+
+/* Inputs */
+
+.input-dark {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #34384b;
+  border-radius: 10px;
+  outline: none;
+  background: #11131d;
+  color: #f1f2f9;
+  transition: border-color 0.2s ease;
+}
+
+.input-dark::placeholder {
+  color: #777d91;
+}
+
+.input-dark:focus {
+  border-color: #818cf8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .app-shell {
+    overflow: auto;
+  }
+
+  .app-main {
+    min-height: 100vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
