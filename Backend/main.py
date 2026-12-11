@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 # from fastapi.staticfiles import StaticFiles
 
 from app.models.database import Base, engine
+from app.models.password_reset import PasswordResetOTP
 
 from app.routes.upload import router as upload_router
 from app.routes.chat import router as chat_router
